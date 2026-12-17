@@ -95,6 +95,59 @@ Source: UCI Machine Learning Repository
 
 https://archive.ics.uci.edu/dataset/352/online+retail
 
+## Snowflake Implementation
+
+The following screenshots demonstrate the implementation
+and execution of the retail analytics data warehouse
+within Snowflake.
+
+### 1. Data Warehouse Architecture
+
+The database is organized into RAW, STAGING, and
+ANALYTICS schemas, separating data ingestion,
+transformation, and business-ready data models.
+
+![Database Architecture](screenshots/database_structure.png)
+
+### 2. Raw Data Ingestion
+
+Retail transaction records were ingested into Snowflake
+using an internal stage, file format, and COPY INTO.
+
+![Raw Data](screenshots/raw_data.png)
+
+### 3. Data Ingestion Validation
+
+Row count validation was performed to confirm the
+successful ingestion of 541,909 source records.
+
+![Row Count Validation](screenshots/row_count.png)
+
+### 4. Data Cleaning and Transformation
+
+The staging layer applies SQL transformations to
+standardize, cleanse, and prepare transactional data
+for downstream analytics.
+
+![Staging Data](screenshots/staging_data.png)
+
+### 5. Dimensional Data Model
+
+The analytics layer implements a star schema consisting
+of customer, product, country, and date dimensions
+connected to a central sales fact table.
+
+![Dimensional Model](screenshots/dimensional_model.png)
+
+### 6. Business Analytics
+
+SQL aggregations and joins demonstrate how the data
+warehouse supports business questions related to
+sales, revenue, and retail performance.
+
+![Analytics Results](screenshots/business_analytics.png)
+
+
 ## Future Enhancements
 - Power BI integration
 - Incremental data loading
